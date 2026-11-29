@@ -374,7 +374,7 @@ export function ApexTenantReporting({
       <div className="grid gap-6 lg:grid-cols-2">
         <ApexDonutChart
           title="Payment kinds"
-          description="Setup vs quarterly submissions"
+          description="Setup vs yearly submissions"
           data={kindSlices}
           centerLabel="kinds"
           centerValue={kindSlices.length}

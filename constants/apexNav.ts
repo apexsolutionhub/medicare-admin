@@ -15,7 +15,7 @@ import {
 
 export type ApexNavBadgeKey =
   | "pending_setup_payments"
-  | "pending_quarterly_payments"
+  | "pending_yearly_payments"
   | "setup_pending_tenants"
   | "inactive_tenants"
   | "unread_feedback"
@@ -82,11 +82,11 @@ export const APEX_ACTION_NAV: ApexNavItem[] = [
     badgeKey: "pending_setup_payments",
   },
   {
-    id: "quarterly-payments",
-    href: "/payments/quarterly",
-    label: "Quarterly payments",
+    id: "yearly-payments",
+    href: "/payments/yearly",
+    label: "Yearly payments",
     icon: CreditCard,
-    badgeKey: "pending_quarterly_payments",
+    badgeKey: "pending_yearly_payments",
   },
   {
     id: "signups",

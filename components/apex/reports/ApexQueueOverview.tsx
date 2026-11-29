@@ -14,11 +14,11 @@ const ROWS = [
     iconClass: "bg-[oklch(0.28_0.05_195)] text-[oklch(0.9_0.04_195)] ring-[oklch(0.62_0.12_195/0.35)]",
   },
   {
-    key: "quarterly",
-    label: "Quarterly payments",
-    href: "/payments/quarterly",
+    key: "yearly",
+    label: "Yearly payments",
+    href: "/payments/yearly",
     icon: CreditCard,
-    badgeKey: "pending_quarterly_payments" as const,
+    badgeKey: "pending_yearly_payments" as const,
     iconClass: "bg-[oklch(0.32_0.06_85)] text-[oklch(0.92_0.04_85)] ring-[oklch(0.72_0.08_85/0.35)]",
   },
   {

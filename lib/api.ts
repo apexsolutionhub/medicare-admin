@@ -137,7 +137,7 @@ export async function changeTenantStatus(
   return data;
 }
 
-export async function listPendingPayments(kind?: "setup" | "quarterly" | "yearly") {
+export async function listPendingPayments(kind?: "setup" | "yearly") {
   const { data } = await api.get<PaymentSubmission[]>("/tenants/payments/pending/", {
     params: kind ? { kind } : undefined,
   });
@@ -146,13 +146,6 @@ export async function listPendingPayments(kind?: "setup" | "quarterly" | "yearly
 
 export async function approveSetupPayment(pharmacy_tin: string) {
   const { data } = await api.post<Tenant>("/tenants/payments/approve-setup/", {
-    pharmacy_tin,
-  });
-  return data;
-}
-
-export async function approveQuarterlyPayment(pharmacy_tin: string) {
-  const { data } = await api.post<Tenant>("/tenants/payments/approve-quarterly/", {
     pharmacy_tin,
   });
   return data;

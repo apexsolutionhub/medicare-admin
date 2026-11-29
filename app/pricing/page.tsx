@@ -35,7 +35,7 @@ export default function PricingPage() {
       <div className="space-y-8">
         <ApexPageHeader
           title="Pricing catalog"
-          description="Setup and quarterly fees for the Medicare pharmacy plan. Individual tenants can still override fees."
+          description="Setup and yearly fees for the Medicare pharmacy plan. Individual tenants can still override fees."
           breadcrumbs={[{ label: "Pricing catalog" }]}
         />
 

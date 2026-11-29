@@ -19,7 +19,7 @@ type Props = {
   busy: boolean;
   onApproveSetup: () => void;
   onRejectSetup: (reason: string) => void;
-  onApproveQuarterly: () => void;
+  onApproveYearly: () => void;
   onReleaseHold: () => void;
   onSetBillingHold: () => void;
 };
@@ -30,7 +30,7 @@ export function ApexTenantBillingActions({
   busy,
   onApproveSetup,
   onRejectSetup,
-  onApproveQuarterly,
+  onApproveYearly,
   onReleaseHold,
   onSetBillingHold,
 }: Props) {
@@ -40,13 +40,13 @@ export function ApexTenantBillingActions({
   const pendingSetup = payments.find(
     (p) => p.payment_kind === "setup" && p.status === "pending",
   );
-  const pendingQuarterly = payments.find(
-    (p) => p.payment_kind === "quarterly" && p.status === "pending",
+  const pendingYearly = payments.find(
+    (p) => p.payment_kind === "yearly" && p.status === "pending",
   );
-  const canApproveQuarterly =
+  const canApproveYearly =
     subscriptionStatus === "grace" ||
     subscriptionStatus === "pending_approval" ||
-    Boolean(pendingQuarterly);
+    Boolean(pendingYearly);
 
   return (
     <ApexTenantTabShell
@@ -64,9 +64,9 @@ export function ApexTenantBillingActions({
             sub={tenant.setup_fee_approved ? "Approved" : "Pending approval"}
           />
           <ApexTenantMetricTile
-            label="Quarterly fee"
-            value={`${Number(tenant.quarterly_fee_etb || 0).toLocaleString()} ETB`}
-            sub="Per quarter"
+            label="Yearly fee"
+            value={`${Number(tenant.yearly_fee_etb || 0).toLocaleString()} ETB`}
+            sub="Per year"
           />
           <ApexTenantMetricTile
             label="Paid until"
@@ -75,8 +75,8 @@ export function ApexTenantBillingActions({
                 ? new Date(tenant.subscription_paid_until).toLocaleDateString()
                 : "—"
             }
-            sub={`${tenant.paid_quarters_count ?? 0} quarter${
-              (tenant.paid_quarters_count ?? 0) === 1 ? "" : "s"
+            sub={`${tenant.paid_years_count ?? 0} year${
+              (tenant.paid_years_count ?? 0) === 1 ? "" : "s"
             } paid`}
           />
           <ApexTenantMetricTile
@@ -140,18 +140,18 @@ export function ApexTenantBillingActions({
 
           <section className="space-y-3 rounded-xl border border-white/8 bg-white/3 p-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold">Quarterly payment</h3>
-              {canApproveQuarterly ? (
+              <h3 className="text-sm font-semibold">Yearly payment</h3>
+              {canApproveYearly ? (
                 <Badge variant="warning">Action needed</Badge>
               ) : (
                 <Badge variant="outline">Quiet</Badge>
               )}
             </div>
-            {pendingQuarterly ? (
+            {pendingYearly ? (
               <p className="text-xs text-muted-foreground">
                 Ref:{" "}
                 <span className="font-mono text-foreground/90">
-                  {pendingQuarterly.transaction_ref}
+                  {pendingYearly.transaction_ref}
                 </span>
               </p>
             ) : (
@@ -159,15 +159,15 @@ export function ApexTenantBillingActions({
                 Approve when status is grace or payment is pending.
               </p>
             )}
-            {canApproveQuarterly ? (
+            {canApproveYearly ? (
               <Button
                 size="sm"
                 variant="success"
                 className="apex-row-action"
                 disabled={busy}
-                onClick={onApproveQuarterly}
+                onClick={onApproveYearly}
               >
-                Approve quarterly
+                Approve yearly
               </Button>
             ) : null}
           </section>

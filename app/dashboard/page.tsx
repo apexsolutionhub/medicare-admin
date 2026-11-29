@@ -119,7 +119,7 @@ export default function DashboardPage() {
 
   const pendingTotal = summary
     ? summary.pending_setup_payments +
-      summary.pending_quarterly_payments +
+      summary.pending_yearly_payments +
       (summary.unread_feedback || 0)
     : 0;
 

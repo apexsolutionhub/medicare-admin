@@ -2,7 +2,7 @@ import type { DashboardSummary } from "@/lib/types";
 
 export type ApexStatKey =
   | "pending_setup_payments"
-  | "pending_quarterly_payments"
+  | "pending_yearly_payments"
   | "unread_feedback"
   | "setup_pending_tenants"
   | "suspended_tenants"
@@ -20,7 +20,7 @@ export const APEX_STAT_STYLES: Record<
     icon: "bg-[oklch(0.3_0.04_85)] text-[oklch(0.88_0.08_85)] ring-1 ring-[oklch(0.65_0.08_85/0.35)]",
     value: "text-[oklch(0.88_0.08_85)]",
   },
-  pending_quarterly_payments: {
+  pending_yearly_payments: {
     accent: "apex-stat-accent-teal",
     topBar: "apex-stat-topbar-teal",
     icon: "bg-[oklch(0.28_0.04_160)] text-primary ring-1 ring-primary/35",

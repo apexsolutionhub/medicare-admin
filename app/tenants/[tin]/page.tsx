@@ -19,7 +19,7 @@ import { ApexTenantAccessControl } from "@/components/apex/tenant/ApexTenantAcce
 import { ApexTenantStaffTable } from "@/components/apex/tenant/ApexTenantStaffTable";
 import { ApexTenantPaymentsTable } from "@/components/apex/tenant/ApexTenantPaymentsTable";
 import {
-  approveQuarterlyPayment,
+  approveYearlyPayment,
   approveSetupPayment,
   changeTenantStatus,
   getErrorMessage,
@@ -143,8 +143,8 @@ export default function TenantDetailPage() {
                     await rejectPayment(pendingSetup.id, rejectReason);
                   })
                 }
-                onApproveQuarterly={() =>
-                  run(() => approveQuarterlyPayment(tin).then(() => undefined))
+                onApproveYearly={() =>
+                  run(() => approveYearlyPayment(tin).then(() => undefined))
                 }
                 onReleaseHold={() => run(() => releaseBillingHold(tin).then(() => undefined))}
                 onSetBillingHold={() =>
@@ -181,14 +181,14 @@ export default function TenantDetailPage() {
 
           {tab === "billing" ? (
             <ApexTenantBillingSettings
-              key={`billing-${tenant.pharmacy_tin}-${tenant.quarterly_fee_etb}-${tenant.setup_fee_etb}`}
+              key={`billing-${tenant.pharmacy_tin}-${tenant.yearly_fee_etb}-${tenant.setup_fee_etb}`}
               tenant={tenant}
               busy={busy}
               onSave={(values) =>
                 run(() =>
                   updateTenant(tin, {
                     setup_fee_etb: values.setup_fee_etb,
-                    quarterly_fee_etb: values.quarterly_fee_etb,
+                    yearly_fee_etb: values.yearly_fee_etb,
                     billing_notes: values.billing_notes ?? "",
                     is_illustration: values.is_illustration,
                     billing_hold: values.billing_hold,

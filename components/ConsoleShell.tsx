@@ -162,7 +162,7 @@ function ConsoleShellInner({ children }: { children: React.ReactNode }) {
   const pageTitle = apexPageTitle(pathname, searchParams);
   const queueTotal = summary
     ? summary.pending_setup_payments +
-      summary.pending_quarterly_payments +
+      summary.pending_yearly_payments +
       (summary.unread_feedback || 0)
     : 0;
 

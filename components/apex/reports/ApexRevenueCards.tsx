@@ -7,8 +7,8 @@ import { formatETB, type RevenueEstimate } from "@/lib/analytics";
 
 const METRICS = [
   {
-    key: "quarterly" as const,
-    label: "Quarterly recurring",
+    key: "yearly" as const,
+    label: "Yearly recurring",
     sublabel: "Active subscription fees",
     icon: TrendingUp,
     accent: "apex-stat-accent-teal",
@@ -30,7 +30,7 @@ const METRICS = [
   },
   {
     key: "avg" as const,
-    label: "Avg quarterly fee",
+    label: "Avg yearly fee",
     sublabel: "Per paying pharmacy",
     icon: Banknote,
     accent: "apex-stat-accent-violet",
@@ -42,9 +42,9 @@ const METRICS = [
 ];
 
 function valueFor(key: (typeof METRICS)[number]["key"], revenue: RevenueEstimate) {
-  if (key === "quarterly") return formatETB(revenue.quarterlyRecurringETB);
+  if (key === "yearly") return formatETB(revenue.yearlyRecurringETB);
   if (key === "setup") return formatETB(revenue.setupPipelineETB);
-  return formatETB(revenue.avgQuarterlyFeeETB);
+  return formatETB(revenue.avgYearlyFeeETB);
 }
 
 export function ApexRevenueCards({ revenue }: { revenue: RevenueEstimate }) {

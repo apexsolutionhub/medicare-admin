@@ -30,10 +30,10 @@ export type IssueCategory = {
 };
 
 export type RevenueEstimate = {
-  quarterlyRecurringETB: number;
+  yearlyRecurringETB: number;
   setupPipelineETB: number;
   activeTenants: number;
-  avgQuarterlyFeeETB: number;
+  avgYearlyFeeETB: number;
 };
 
 export const CHART_COLORS = {
@@ -184,15 +184,15 @@ export function estimateRevenue(tenants: Tenant[]): RevenueEstimate {
     (t) => !t.setup_fee_approved || deriveSubscriptionStatus(t) === "setup_pending",
   );
 
-  const quarterlyRecurringETB = paying.reduce((sum, t) => sum + (t.quarterly_fee_etb || 0), 0);
+  const yearlyRecurringETB = paying.reduce((sum, t) => sum + (t.yearly_fee_etb || 0), 0);
   const setupPipelineETB = setupPipeline.reduce((sum, t) => sum + (t.setup_fee_etb || 0), 0);
 
   return {
-    quarterlyRecurringETB,
+    yearlyRecurringETB,
     setupPipelineETB,
     activeTenants: paying.length,
-    avgQuarterlyFeeETB:
-      paying.length > 0 ? Math.round(quarterlyRecurringETB / paying.length) : 0,
+    avgYearlyFeeETB:
+      paying.length > 0 ? Math.round(yearlyRecurringETB / paying.length) : 0,
   };
 }
 
@@ -239,10 +239,10 @@ export function buildIssueCategories(
     {
       key: "payments",
       label: "Payment queues",
-      count: summary.pending_setup_payments + summary.pending_quarterly_payments,
+      count: summary.pending_setup_payments + summary.pending_yearly_payments,
       severity: "warning",
       href: "/payments/setup",
-      description: "Setup and quarterly payments awaiting approval",
+      description: "Setup and yearly payments awaiting approval",
     },
     {
       key: "accounts",
@@ -315,7 +315,7 @@ function finalizeHealthScore(summary: DashboardSummary, healthyRatio: number, te
   const metrics = computeTenantPortfolioMetrics(tenants);
   const issueWeight =
     summary.pending_setup_payments +
-    summary.pending_quarterly_payments +
+    summary.pending_yearly_payments +
     (summary.unread_feedback || 0) +
     (summary.suspended_tenants || 0) * 3 +
     (summary.banned_tenants || 0) * 5 +

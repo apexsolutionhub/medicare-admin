@@ -6,7 +6,7 @@ export type TenantPortfolioMetrics = {
   trialExpiredAwaitingSetup: number;
   graceExpired: number;
   newLast30Days: number;
-  quarterlyMrr: number;
+  yearlyRecurring: number;
   payingPharmacies: number;
   totalStaff: number;
 };
@@ -21,7 +21,7 @@ export function computeTenantPortfolioMetrics(tenants: Tenant[]): TenantPortfoli
   let trialExpiredAwaitingSetup = 0;
   let graceExpired = 0;
   let newLast30Days = 0;
-  let quarterlyMrr = 0;
+  let yearlyRecurring = 0;
   let payingPharmacies = 0;
   let totalStaff = 0;
 
@@ -49,9 +49,9 @@ export function computeTenantPortfolioMetrics(tenants: Tenant[]): TenantPortfoli
     if (
       tenant.account_status === "active" &&
       tenant.subscription_payment_approved &&
-      (tenant.quarterly_fee_etb ?? 0) > 0
+      (tenant.yearly_fee_etb ?? 0) > 0
     ) {
-      quarterlyMrr += tenant.quarterly_fee_etb ?? 0;
+      yearlyRecurring += tenant.yearly_fee_etb ?? 0;
       payingPharmacies += 1;
     }
   }
@@ -62,7 +62,7 @@ export function computeTenantPortfolioMetrics(tenants: Tenant[]): TenantPortfoli
     trialExpiredAwaitingSetup,
     graceExpired,
     newLast30Days,
-    quarterlyMrr,
+    yearlyRecurring,
     payingPharmacies,
     totalStaff,
   };
@@ -74,7 +74,7 @@ export function portfolioHealthScore(
 ): number {
   let score = 100;
   score -= summary.pending_setup_payments * 6;
-  score -= summary.pending_quarterly_payments * 5;
+  score -= summary.pending_yearly_payments * 5;
   score -= (summary.unread_feedback || 0) * 3;
   score -= metrics.billingHold * 7;
   score -= (summary.suspended_tenants || 0) * 8;

@@ -33,7 +33,7 @@ const LINKS = [
   { href: "/sales-agents", label: "Sales Agents", icon: Handshake },
   { href: "/audit", label: "Audit log", icon: FileText },
   { href: "/payments/setup", label: "Setup payments", icon: ClipboardList },
-  { href: "/payments/quarterly", label: "Quarterly payments", icon: CreditCard },
+  { href: "/payments/yearly", label: "Yearly payments", icon: CreditCard },
   { href: "/signups", label: "New signups", icon: UserPlus },
   { href: "/feedback", label: "Pharmacy chat", icon: MessageCircle },
 ];

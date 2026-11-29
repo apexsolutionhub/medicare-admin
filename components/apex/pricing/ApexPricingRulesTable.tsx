@@ -45,7 +45,7 @@ import {
   upsertPricingRule,
 } from "@/lib/api";
 import {
-  DEFAULT_QUARTERLY_FEE_ETB,
+  DEFAULT_YEARLY_FEE_ETB,
   DEFAULT_SETUP_FEE_ETB,
 } from "@/constants/modules";
 import type { PricingRule } from "@/lib/types";
@@ -59,14 +59,14 @@ type Props = {
 type EditorState = {
   id?: number;
   setup_fee_etb: string;
-  quarterly_fee_etb: string;
+  yearly_fee_etb: string;
   description: string;
 };
 
 function emptyEditor(): EditorState {
   return {
     setup_fee_etb: String(DEFAULT_SETUP_FEE_ETB),
-    quarterly_fee_etb: String(DEFAULT_QUARTERLY_FEE_ETB),
+    yearly_fee_etb: String(DEFAULT_YEARLY_FEE_ETB),
     description: "Standard Medicare pharmacy plan",
   };
 }
@@ -119,9 +119,9 @@ function PricingRulePreview({
           </dd>
         </div>
         <div>
-          <dt className="text-muted-foreground">Quarterly</dt>
+          <dt className="text-muted-foreground">Yearly</dt>
           <dd className="mt-0.5 font-semibold text-foreground">
-            {formatEtb(row.quarterly_fee_etb)}
+            {formatEtb(row.yearly_fee_etb)}
           </dd>
         </div>
       </dl>
@@ -166,9 +166,9 @@ function PricingRuleSheetBody({
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] text-muted-foreground">Quarterly fee</dt>
+            <dt className="text-[11px] text-muted-foreground">Yearly fee</dt>
             <dd className="font-medium tabular-nums">
-              {formatEtb(row.quarterly_fee_etb)}
+              {formatEtb(row.yearly_fee_etb)}
             </dd>
           </div>
           {row.description ? (
@@ -336,7 +336,7 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
     setEditor({
       id: row.id,
       setup_fee_etb: String(row.setup_fee_etb),
-      quarterly_fee_etb: String(row.quarterly_fee_etb),
+      yearly_fee_etb: String(row.yearly_fee_etb),
       description: row.description ?? "",
     });
     setOpen(true);
@@ -349,8 +349,7 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
         business_type: "Pharmacy",
         modules: [],
         setup_fee_etb: Number(editor.setup_fee_etb) || 0,
-        quarterly_fee_etb: Number(editor.quarterly_fee_etb) || 0,
-        yearly_fee_etb: 0,
+        yearly_fee_etb: Number(editor.yearly_fee_etb) || 0,
         description: editor.description.trim(),
         is_active: true,
       });
@@ -435,13 +434,13 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
         ),
       },
       {
-        accessorKey: "quarterly_fee_etb",
-        header: () => <div className="text-right">Quarterly</div>,
-        meta: { label: "Quarterly" },
+        accessorKey: "yearly_fee_etb",
+        header: () => <div className="text-right">Yearly</div>,
+        meta: { label: "Yearly" },
         cell: ({ row }) => (
           <div className="text-right">
             <p className="text-sm font-semibold tabular-nums">
-              {formatEtb(row.original.quarterly_fee_etb)}
+              {formatEtb(row.original.yearly_fee_etb)}
             </p>
             <p className="text-[11px] text-muted-foreground">
               Recurring every 3 months
@@ -516,7 +515,7 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
               </div>
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Medicare uses one product plan. Set the default setup fee and
-                quarterly subscription applied when onboarding new pharmacies.
+                yearly subscription applied when onboarding new pharmacies.
               </p>
             </div>
           </div>
@@ -562,11 +561,11 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
 
           <div className="rounded-xl border border-emerald-500/14 bg-emerald-500/6 px-3.5 py-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-200/80">
-              Active quarterly
+              Active yearly
             </p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
               {formatEtb(
-                primary?.quarterly_fee_etb ?? DEFAULT_QUARTERLY_FEE_ETB,
+                primary?.yearly_fee_etb ?? DEFAULT_YEARLY_FEE_ETB,
               )}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -582,7 +581,7 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
             <ApexEmptyState
               icon={CircleDollarSign}
               title="No plan saved yet"
-              description={`Defaults of ${DEFAULT_SETUP_FEE_ETB.toLocaleString()} / ${DEFAULT_QUARTERLY_FEE_ETB.toLocaleString()} ETB apply until you save a catalog rule.`}
+              description={`Defaults of ${DEFAULT_SETUP_FEE_ETB.toLocaleString()} / ${DEFAULT_YEARLY_FEE_ETB.toLocaleString()} ETB apply until you save a catalog rule.`}
             />
             <div className="mt-4 flex justify-center">
               <Button size="sm" variant="apex" onClick={openCreate}>
@@ -617,7 +616,7 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
               {editor.id ? "Edit pharmacy plan" : "Save pharmacy plan"}
             </DialogTitle>
             <DialogDescription>
-              These fees become the default setup and quarterly amounts for new
+              These fees become the default setup and yearly amounts for new
               pharmacies.
             </DialogDescription>
           </DialogHeader>
@@ -641,18 +640,18 @@ export function ApexPricingRulesTable({ rules, onChanged }: Props) {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="quarterly-fee">Quarterly fee (ETB)</Label>
+                <Label htmlFor="yearly-fee">Yearly fee (ETB)</Label>
                 <Input
-                  id="quarterly-fee"
+                  id="yearly-fee"
                   type="number"
                   min={0}
                   step={1000}
                   className="h-11 tabular-nums"
-                  value={editor.quarterly_fee_etb}
+                  value={editor.yearly_fee_etb}
                   onChange={(e) =>
                     setEditor((prev) => ({
                       ...prev,
-                      quarterly_fee_etb: e.target.value,
+                      yearly_fee_etb: e.target.value,
                     }))
                   }
                 />

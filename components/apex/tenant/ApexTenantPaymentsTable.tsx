@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ApexTenantTabShell } from "@/components/apex/tenant/ApexTenantTabShell";
 import { ApexEmptyState } from "@/components/apex/PageChrome";
 import {
-  approveQuarterlyPayment,
+  approveYearlyPayment,
   approveSetupPayment,
   getErrorMessage,
   rejectPayment,
@@ -116,7 +116,7 @@ export function ApexTenantPaymentsTable({ tin, payments, busy, onChanged }: Prop
                       if (row.original.payment_kind === "setup") {
                         await approveSetupPayment(tin);
                       } else {
-                        await approveQuarterlyPayment(tin);
+                        await approveYearlyPayment(tin);
                       }
                     })
                   }
@@ -187,7 +187,7 @@ export function ApexTenantPaymentsTable({ tin, payments, busy, onChanged }: Prop
           <ApexEmptyState
             icon={Receipt}
             title="No payment submissions"
-            description="Setup and quarterly proofs will list here once submitted."
+            description="Setup and yearly proofs will list here once submitted."
           />
         </div>
       ) : (

@@ -39,12 +39,12 @@ function buildStats(
       styleKey: "pending_setup_payments",
     },
     {
-      key: "pending_quarterly_payments",
-      title: "Quarterly payments",
-      href: "/payments/quarterly",
+      key: "pending_yearly_payments",
+      title: "Yearly payments",
+      href: "/payments/yearly",
       icon: CreditCard,
-      value: summaryValue(summary, "pending_quarterly_payments"),
-      styleKey: "pending_quarterly_payments",
+      value: summaryValue(summary, "pending_yearly_payments"),
+      styleKey: "pending_yearly_payments",
     },
     {
       key: "unread_feedback",

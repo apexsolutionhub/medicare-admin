@@ -25,9 +25,9 @@ export function ApexTenantSummaryStrip({ tenant }: { tenant: Tenant }) {
       tone: "gold" as const,
     },
     {
-      label: "Quarterly fee",
-      value: `${Number(tenant.quarterly_fee_etb || 0).toLocaleString()} ETB`,
-      sub: "Per quarter",
+      label: "Yearly fee",
+      value: `${Number(tenant.yearly_fee_etb || 0).toLocaleString()} ETB`,
+      sub: "Per year",
       icon: Building2,
       tone: "teal" as const,
     },
@@ -36,8 +36,8 @@ export function ApexTenantSummaryStrip({ tenant }: { tenant: Tenant }) {
       value: tenant.subscription_paid_until
         ? new Date(tenant.subscription_paid_until).toLocaleDateString()
         : "—",
-      sub: `${tenant.paid_quarters_count ?? 0} period${
-        (tenant.paid_quarters_count ?? 0) === 1 ? "" : "s"
+      sub: `${tenant.paid_years_count ?? 0} year${
+        (tenant.paid_years_count ?? 0) === 1 ? "" : "s"
       } paid`,
       icon: CalendarClock,
       tone: "violet" as const,

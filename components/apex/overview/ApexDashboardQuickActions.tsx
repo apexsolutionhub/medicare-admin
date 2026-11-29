@@ -24,11 +24,11 @@ const ACTIONS = [
     tone: "gold",
   },
   {
-    id: "quarterly-payments",
-    href: "/payments/quarterly",
-    label: "Quarterly",
+    id: "yearly-payments",
+    href: "/payments/yearly",
+    label: "Yearly",
     icon: CreditCard,
-    countKey: "pending_quarterly_payments" as const,
+    countKey: "pending_yearly_payments" as const,
     tone: "teal",
   },
   {

@@ -4,9 +4,9 @@ import type { TenantPortfolioMetrics } from "@/lib/overviewMetrics";
 import { ApexSectionHeader } from "@/components/apex/PageChrome";
 
 export function ApexSmartInsights({ metrics }: { metrics: TenantPortfolioMetrics }) {
-  const avgQuarterly =
+  const avgYearly =
     metrics.payingPharmacies > 0
-      ? Math.round(metrics.quarterlyMrr / metrics.payingPharmacies)
+      ? Math.round(metrics.yearlyRecurring / metrics.payingPharmacies)
       : 0;
 
   return (
@@ -23,12 +23,12 @@ export function ApexSmartInsights({ metrics }: { metrics: TenantPortfolioMetrics
             </div>
             <div className="min-w-0 space-y-1">
               <p className="text-sm font-semibold text-foreground">
-                ETB {metrics.quarterlyMrr.toLocaleString()} quarterly recurring
+                ETB {metrics.yearlyRecurring.toLocaleString()} yearly recurring
               </p>
               <p className="text-sm text-muted-foreground">
                 Across {metrics.payingPharmacies} paying{" "}
                 {metrics.payingPharmacies === 1 ? "pharmacy" : "pharmacies"}
-                {avgQuarterly > 0 ? ` · avg ETB ${avgQuarterly.toLocaleString()}/quarter` : ""}
+                {avgYearly > 0 ? ` · avg ETB ${avgYearly.toLocaleString()}/year` : ""}
               </p>
             </div>
           </CardContent>

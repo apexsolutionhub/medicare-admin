@@ -11,7 +11,7 @@ export type PaymentSubmission = {
   id: number;
   pharmacy_tin: string;
   pharmacy_name?: string;
-  payment_kind: "setup" | "quarterly" | "yearly" | string;
+  payment_kind: "setup" | "yearly" | string;
   amount_etb: number;
   payment_channel: string;
   transaction_ref: string;
@@ -20,7 +20,7 @@ export type PaymentSubmission = {
   approved_at?: string | null;
   rejected_at?: string | null;
   rejection_reason?: string;
-  quarter_number?: number | null;
+  year_number?: number | null;
 };
 
 export type Tenant = {
@@ -33,14 +33,13 @@ export type Tenant = {
   status_reason: string;
   status_changed_at: string | null;
   setup_fee_etb?: number;
-  quarterly_fee_etb?: number;
   yearly_fee_etb?: number;
   payment_channel?: string;
   payment_transaction_ref?: string;
   setup_fee_approved?: boolean;
   subscription_payment_approved?: boolean;
   subscription_paid_until?: string | null;
-  paid_quarters_count?: number;
+  paid_years_count?: number;
   billing_hold?: boolean;
   billing_started_at?: string | null;
   free_trial_ends_at?: string | null;
@@ -75,7 +74,6 @@ export type CreateTenantPayload = {
   manager_username: string;
   manager_password: string;
   setup_fee_etb?: number;
-  quarterly_fee_etb?: number;
   yearly_fee_etb?: number;
   modules?: string[];
   waive_setup_fee?: boolean;
@@ -89,8 +87,7 @@ export type DashboardSummary = {
   banned_tenants?: number;
   inactive_tenants?: number;
   pending_setup_payments: number;
-  pending_quarterly_payments: number;
-  pending_yearly_payments?: number;
+  pending_yearly_payments: number;
   setup_pending_tenants?: number;
   unread_feedback?: number;
   disabled_users?: number;
@@ -102,7 +99,6 @@ export type PricingRule = {
   modules_key: string;
   modules: string[];
   setup_fee_etb: number;
-  quarterly_fee_etb: number;
   yearly_fee_etb: number;
   description: string;
   is_active: boolean;

@@ -39,7 +39,7 @@ export function buildTenantReportingKpis(
   tenant: Tenant,
   payments: PaymentSubmission[],
 ): TenantReportingKpis {
-  const renewalFeeETB = Number(tenant.quarterly_fee_etb) || 0;
+  const renewalFeeETB = Number(tenant.yearly_fee_etb) || 0;
 
   let collectedETB = 0;
   let pendingETB = 0;
@@ -87,7 +87,7 @@ export function buildTenantReportingKpis(
     activeStaff,
     disabledStaff,
     renewalFeeETB,
-    renewalLabel: "Quarterly fee",
+    renewalLabel: "Yearly fee",
     paidUntilLabel: tenant.subscription_paid_until
       ? new Date(tenant.subscription_paid_until).toLocaleDateString()
       : "Not set",
@@ -144,11 +144,11 @@ export function aggregateTenantPaymentKinds(payments: PaymentSubmission[]): Char
   }
   const colors: Record<string, string> = {
     setup: CHART_COLORS.gold,
-    quarterly: CHART_COLORS.teal,
+    yearly: CHART_COLORS.teal,
   };
   const labels: Record<string, string> = {
     setup: "Setup",
-    quarterly: "Quarterly",
+    yearly: "Yearly",
   };
   return [...map.entries()]
     .map(([key, value]) => ({

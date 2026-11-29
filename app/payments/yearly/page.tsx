@@ -1,5 +1,7 @@
-import { redirect } from "next/navigation";
+"use client";
 
-export default function YearlyPaymentsRedirect() {
-  redirect("/payments/quarterly");
+import { PaymentsQueue } from "@/components/PaymentsQueue";
+
+export default function YearlyPaymentsPage() {
+  return <PaymentsQueue kind="yearly" />;
 }

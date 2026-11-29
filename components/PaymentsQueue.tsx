@@ -12,7 +12,7 @@ import { ApexEmptyState, ApexPageHeader, Panel } from "@/components/apex/PageChr
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  approveQuarterlyPayment,
+  approveYearlyPayment,
   approveSetupPayment,
   getErrorMessage,
   isUnauthenticatedError,
@@ -21,7 +21,7 @@ import {
 } from "@/lib/api";
 import type { PaymentSubmission } from "@/lib/types";
 
-type PaymentKind = "setup" | "quarterly";
+type PaymentKind = "setup" | "yearly";
 
 const META: Record<
   PaymentKind,
@@ -37,10 +37,10 @@ const META: Record<
       "One-time setup fee submissions — verify transfer IDs, then approve or reject each pharmacy.",
     icon: UserPlus,
   },
-  quarterly: {
-    title: "Quarterly payments",
+  yearly: {
+    title: "Yearly payments",
     description:
-      "Pharmacy quarterly subscriptions — verify transfer IDs, then approve to extend paid-until.",
+      "Pharmacy yearly subscriptions — verify transfer IDs, then approve to extend paid-until.",
     icon: CreditCard,
   },
 };
@@ -152,7 +152,7 @@ export function PaymentsQueue({ kind }: { kind: PaymentKind }) {
                   if (kind === "setup") {
                     await approveSetupPayment(row.original.pharmacy_tin);
                   } else {
-                    await approveQuarterlyPayment(row.original.pharmacy_tin);
+                    await approveYearlyPayment(row.original.pharmacy_tin);
                   }
                 })
               }

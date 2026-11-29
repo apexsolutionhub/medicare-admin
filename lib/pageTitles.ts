@@ -14,7 +14,7 @@ export function apexPageTitle(pathname: string, searchParams?: URLSearchParams):
     "/sales-agents": "Sales Agents",
     "/audit": "Audit log",
     "/payments/setup": "Setup payments",
-    "/payments/quarterly": "Quarterly payments",
+    "/payments/yearly": "Yearly payments",
     "/signups": "New signups",
     "/feedback": "Pharmacy chat",
   };

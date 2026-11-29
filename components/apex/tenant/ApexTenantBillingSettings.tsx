@@ -47,7 +47,7 @@ type Props = {
   busy: boolean;
   onSave: (values: {
     setup_fee_etb: number;
-    quarterly_fee_etb: number;
+    yearly_fee_etb: number;
     billing_notes: string | null;
     is_illustration: boolean;
     billing_hold: boolean;
@@ -57,7 +57,7 @@ type Props = {
 
 export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
   const [setupFee, setSetupFee] = useState(String(tenant.setup_fee_etb ?? 0));
-  const [quarterlyFee, setQuarterlyFee] = useState(String(tenant.quarterly_fee_etb ?? 0));
+  const [yearlyFee, setYearlyFee] = useState(String(tenant.yearly_fee_etb ?? 0));
   const [notes, setNotes] = useState(tenant.billing_notes ?? "");
   const [illustration, setIllustration] = useState(Boolean(tenant.is_illustration));
   const [hold, setHold] = useState(Boolean(tenant.billing_hold));
@@ -67,12 +67,12 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
   const [trialOpen, setTrialOpen] = useState(false);
 
   const setupNum = Number(setupFee) || 0;
-  const quarterlyNum = Number(quarterlyFee) || 0;
+  const yearlyNum = Number(yearlyFee) || 0;
 
   const dirty = useMemo(() => {
     return (
       setupNum !== (tenant.setup_fee_etb ?? 0) ||
-      quarterlyNum !== (tenant.quarterly_fee_etb ?? 0) ||
+      yearlyNum !== (tenant.yearly_fee_etb ?? 0) ||
       notes.trim() !== (tenant.billing_notes ?? "").trim() ||
       illustration !== Boolean(tenant.is_illustration) ||
       hold !== Boolean(tenant.billing_hold) ||
@@ -80,7 +80,7 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
     );
   }, [
     setupNum,
-    quarterlyNum,
+    yearlyNum,
     notes,
     illustration,
     hold,
@@ -91,7 +91,7 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
   return (
     <ApexTenantTabShell
       title="Billing & fees"
-      description="Edit setup and quarterly amounts, trial window, and billing notes."
+      description="Edit setup and yearly amounts, trial window, and billing notes."
       icon={Settings2}
       tone="violet"
     >
@@ -103,9 +103,9 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
             sub={tenant.setup_fee_approved ? "Approved" : "Pending"}
           />
           <ApexTenantMetricTile
-            label="Current quarterly"
-            value={formatEtb(tenant.quarterly_fee_etb ?? 0)}
-            sub={`${tenant.paid_quarters_count ?? 0} quarters paid`}
+            label="Current yearly"
+            value={formatEtb(tenant.yearly_fee_etb ?? 0)}
+            sub={`${tenant.paid_years_count ?? 0} years paid`}
           />
         </div>
 
@@ -128,14 +128,14 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="quarterly-fee">Quarterly fee (ETB)</Label>
+              <Label htmlFor="yearly-fee">Yearly fee (ETB)</Label>
               <Input
-                id="quarterly-fee"
+                id="yearly-fee"
                 type="number"
                 min={0}
                 step={1000}
-                value={quarterlyFee}
-                onChange={(e) => setQuarterlyFee(e.target.value)}
+                value={yearlyFee}
+                onChange={(e) => setYearlyFee(e.target.value)}
                 className="h-11 tabular-nums"
               />
             </div>
@@ -283,7 +283,7 @@ export function ApexTenantBillingSettings({ tenant, busy, onSave }: Props) {
             onClick={() =>
               onSave({
                 setup_fee_etb: setupNum,
-                quarterly_fee_etb: quarterlyNum,
+                yearly_fee_etb: yearlyNum,
                 billing_notes: notes.trim() || null,
                 is_illustration: illustration,
                 billing_hold: hold,

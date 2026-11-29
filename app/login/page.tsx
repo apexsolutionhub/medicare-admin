@@ -159,7 +159,7 @@ export default function LoginPage() {
             Manage every pharmacy from one colorful, focused command center
           </h1>
           <p className="text-pretty text-base leading-relaxed text-white/82 sm:text-lg">
-            Approve setup and quarterly payments, chat with pharmacies, and monitor access —
+            Approve setup and yearly payments, chat with pharmacies, and monitor access —
             a warm, precise workspace built for daily operations.
           </p>
         </div>
