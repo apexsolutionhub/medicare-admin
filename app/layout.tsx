@@ -42,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Toaster position="top-right" richColors />
         </TooltipProvider>
       </body>
+      <script defer src="https://medicare-analytics.apxcore.io/script.js" data-website-id="ddd4656e-fa0d-4d42-b6ed-2818fe2e70ea"></script>
     </html>
   );
 }
