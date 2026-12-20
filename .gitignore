@@ -39,6 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# backend lives in its own repo (medicare-admin-backend)
-/BackEnd/
